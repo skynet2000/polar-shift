@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a1925">
+<title>极昼行动 · POLAR SHIFT</title>
+<meta name="description" content="在霜脊站加入 4 对 4 机甲团队竞技。原创 3D 网页游戏，打开即可开始。">
+<meta property="og:image" content="https://skynet2000.github.io/polar-shift/art/cover.webp">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="art/cover.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-label="霜脊站 3D 对战场景"></canvas>
+<section id="lobby">
+ <div class="poster"></div>
+ <header><img src="mark.svg" alt=""><span>FROST RIDGE</span><b> / </b>霜脊站</header>
+ <main>
+  <h1>极昼行动</h1>
+  <div class="latin"><i></i>POLAR SHIFT</div>
+  <div class="mode"><b>4 V 4</b>团队竞技<span></span>人机对战</div>
+  <p>与 3 名机甲队友并肩作战，率先拿下 30 分。</p>
+  <div class="row">
+   <button id="start" class="primary" disabled><span id="startText">正在载入</span><i></i></button>
+   <button id="guide" class="secondary">操作指南</button>
+  </div>
+ </main>
+ <footer><i></i><span id="status">正在搭建战场</span></footer>
+ <div class="coord">71° 08′ N　 08° 41′ W<br><span>ALT. 4880 M</span></div>
+</section>
+<section id="hud" hidden>
+ <canvas id="scope"></canvas>
+ <div id="score"><b id="ours">0</b><div><strong id="clock">04:00</strong><small>目标 30</small></div><b id="theirs">0</b></div>
+ <div id="feed"></div>
+ <div id="stats"><div><strong id="hp">100</strong><span id="record">击破 0　损毁 0</span></div><div class="track"><i id="hpBar"></i></div></div>
+ <div id="meter"><span id="device"></span><div><strong id="count"></strong><span id="total"></span></div><div class="track"><i id="energy"></i></div></div>
+ <div id="tip"></div><div id="event"></div><div id="revive" hidden></div>
+ <div id="keys">Shift 冲刺　 C 滑铲　 Q 切换　 R 充能　 Esc 暂停</div>
+ <button id="pauseBtn" aria-label="暂停">Ⅱ</button>
+ <div id="touch">
+  <div id="stick"><i></i></div>
+  <button id="shoot">发射</button><button id="ads">瞄准</button><button id="jump">跳跃</button>
+  <button id="slide">滑铲</button><button id="reload">充能</button><button id="swap">切换</button>
+ </div>
+</section>
+<section id="overlay" hidden>
+ <div id="dialog">
+  <div class="cap"><i></i><span id="caption"></span></div>
+  <h2 id="title"></h2>
+  <div id="help">
+   <dl>
+    <dt>W A S D</dt><dd>移动</dd><dt>鼠标移动</dt><dd>转向</dd>
+    <dt>左键</dt><dd>按住发射</dd><dt>右键</dt><dd>按住瞄准</dd>
+    <dt>Shift</dt><dd>冲刺</dd><dt>空格</dt><dd>跳跃</dd>
+    <dt>C</dt><dd>滑铲</dd><dt>Ctrl</dt><dd>下蹲</dd>
+    <dt>Q / 滚轮</dt><dd>切换装置</dd><dt>R</dt><dd>充能</dd>
+    <dt>Esc / P</dt><dd>暂停</dd><dt>M</dt><dd>音效开关</dd>
+   </dl>
+   <p class="mobileGuide">左侧摇杆移动，推到底冲刺。拖动右侧空白区域转向，长按发射时也可拖动瞄准。轻点瞄准切换近景。</p>
+   <p>蓝色为友方，红色为对手。每次击破得 1 分，脱离受击 4 秒后自动修复。限时 4 分钟。</p>
+  </div>
+  <div id="results" hidden></div>
+  <div class="row"><button id="confirm" class="primary"></button><button id="back" class="secondary">返回大厅</button></div>
+ </div>
+</section>
+<nav>
+ <button id="sound" aria-label="音效开关" title="音效开关 (M)"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button>
+ <button id="full" aria-label="全屏" title="切换全屏"><svg viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
+</nav>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
